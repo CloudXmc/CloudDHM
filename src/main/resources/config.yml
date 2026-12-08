@@ -1,0 +1,54 @@
+# ================================================================
+# CloudDHM 兑换码插件配置文件
+# 玩家在聊天框输入触发词，再输入兑换码即可领取奖励。
+# 兑换过程中输入的文字会被拦截，不会出现在公屏上。
+# 兑换码数据保存在 codes.yml；领取日志保存在 SQLite 数据库。
+# 修改后执行 /clouddhm reload 生效。
+# ================================================================
+
+redeem:
+  # 触发词列表：玩家在聊天框输入其中任意一个词后进入兑换流程。
+  # 不区分大小写；进入流程后服务端会提示玩家输入兑换码。
+  triggers:
+    - '兑换'
+    - '兑换码'
+    - 'cdk'
+    - 'redeem'
+  # 是否允许玩家跳过触发词，直接在聊天框输入兑换码；true/false。
+  allow-direct-code: true
+  # 兑换码默认有效期；支持 s/m/h/d/w，例如 30m、12h、7d；0 或 永久 表示不过期。
+  default-expire: '7d'
+  # 兑换码默认可使用人数；1 表示仅一名玩家可领取，0 表示不限人数，最大 100000。
+  # 同一个兑换码内，同一 IP、玩家名或 UUID 始终只能领取一次。
+  default-max-uses: 1
+  # 随机兑换码位数；取值范围 4~10，默认 6。
+  code-length: 6
+  # 玩家进入兑换状态后等待输入的超时时间（秒）；取值范围 10~600，默认 60。
+  input-timeout-seconds: 60
+  # 两次兑换尝试之间的冷却时间（毫秒）；取值范围 0~60000，默认 3000。
+  cooldown-millis: 3000
+  # 连续输错多少次后临时锁定；取值范围 1~100，默认 5。
+  max-failed-attempts: 5
+  # 输错达到上限后的锁定时长（秒）；取值范围 10~3600，默认 60。
+  lock-seconds: 60
+  # 兑换成功后是否全服广播祝贺；true/false。
+  broadcast-success: true
+  # 玩家输入触发词时是否全服提示“某某正在兑换”；true/false。
+  broadcast-prompt: false
+  # 每个兑换码独立记录已领取的 IP、玩家名与 UUID；任意一项重复都会被拦截。
+
+storage:
+  # 兑换码数据文件名（位于插件数据文件夹）；默认 codes.yml，请勿随意修改。
+  file: codes.yml
+  # 是否保留已使用的兑换码记录，便于审计；true/false。
+  keep-used-codes: true
+  # 自动保存间隔（秒）；取值范围 10~3600，默认 60。
+  auto-save-seconds: 60
+  # 领取日志数据库文件名；默认 logs.db，使用 SQLite。
+  database-file: logs.db
+
+economy:
+  # 创建兑换码时未指定经济类型的默认值；可选 playerpoints / xconomy。
+  default-type: playerpoints
+  # 经济插件缺失时是否拒绝创建与兑换；true 表示拒绝并给出中文提示。
+  fail-closed: true

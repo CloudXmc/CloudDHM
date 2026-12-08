@@ -1,0 +1,26 @@
+name: CloudDHM
+version: '${version}'
+main: cn.cloudxmc.clouddhm.CloudDHMPlugin
+api-version: '1.21'
+folia-supported: true
+authors: [xWtree]
+website: https://github.com/CloudXmc
+description: 聊天框兑换码插件，支持 PlayerPoints 与 XConomy。
+softdepend: [PlayerPoints, XConomy]
+libraries:
+  - org.xerial:sqlite-jdbc:3.46.1.0
+  - org.slf4j:slf4j-api:1.7.36
+
+commands:
+  clouddhm:
+    description: 兑换码管理主指令
+    usage: /clouddhm help
+    aliases: [dhm]
+permissions:
+  clouddhm.admin:
+    description: 允许创建、查询、删除兑换码并重载配置
+    default: op
+  clouddhm.redeem:
+    description: 允许在聊天框使用兑换码
+    default: true
+

@@ -1,0 +1,175 @@
+# ================================================================
+# CloudDHM 消息配置
+# 支持 MiniMessage 标签与渐变：<gradient:#66ccff:#9966ff>文字</gradient>
+# 可用占位符会写在每条消息上方的注释里。
+# 修改后执行 /clouddhm reload 生效。
+# ================================================================
+
+# 所有消息的公共前缀。
+prefix: '<gradient:#66ccff:#9966ff><bold>CloudDHM</bold></gradient> <dark_gray>»</dark_gray> '
+
+# 无权限时提示。
+no-permission: '<red>你没有权限执行该操作。</red>'
+
+# 控制台执行仅玩家可用指令时提示。
+player-only: '<red>该指令仅玩家可用。</red>'
+
+# 重载成功提示。
+reload-success: '<green>配置与兑换码数据已重载。</green>'
+
+# 重载失败提示；{reason} 为异常原因。
+reload-failed: '<red>重载失败：{reason}</red>'
+
+# 数据尚未加载完成时提示。
+data-loading: '<yellow>兑换码数据正在加载，请稍后再试。</yellow>'
+
+# 兑换码功能未启用或数据损坏时提示。
+data-broken: '<red>兑换码数据异常，请联系管理员检查控制台。</red>'
+
+# 帮助信息，每行一条。
+help:
+  - '<gradient:#66ccff:#9966ff>CloudDHM 兑换码指令</gradient>'
+  - '<gray>/clouddhm create \<金额> \<playerpoints|xconomy> [数量] [有效期] [使用人数]</gray> <dark_gray>-</dark_gray> <white>创建随机兑换码</white>'
+  - '<gray>/clouddhm create \<金额> \<playerpoints|xconomy> custom \<兑换码> [有效期] [使用人数]</gray> <dark_gray>-</dark_gray> <white>创建自定义兑换码</white>'
+  - '<gray>/clouddhm list [unused|used|expired|all]</gray> <dark_gray>-</dark_gray> <white>查看兑换码</white>'
+  - '<gray>/clouddhm info \<兑换码></gray> <dark_gray>-</dark_gray> <white>查询单个兑换码</white>'
+  - '<gray>/clouddhm delete \<兑换码></gray> <dark_gray>-</dark_gray> <white>删除兑换码</white>'
+  - '<gray>/clouddhm logs [玩家|ip 地址] [页码]</gray> <dark_gray>-</dark_gray> <white>查询领取日志</white>'
+  - '<gray>/clouddhm reload</gray> <dark_gray>-</dark_gray> <white>重载配置</white>'
+  - '<gray>玩家在聊天框输入“兑换”即可进入兑换流程。</gray>'
+
+# create 指令用法；有效期支持 30m / 12h / 7d / 1w，0 表示永久；使用人数 0 表示不限。
+create-usage: '<yellow>用法：/clouddhm create \<金额> \<playerpoints|xconomy> [数量] [有效期] [使用人数]，或 custom \<兑换码> [有效期] [使用人数]</yellow>'
+
+# 金额非法；{input} 为输入内容。
+create-invalid-amount: '<red>金额不合法：{input}，请输入大于 0 的数字。</red>'
+
+# PlayerPoints 只支持整数金额。
+create-integer-amount: '<red>PlayerPoints 点券只能使用整数金额。</red>'
+
+# 数量非法；{input} 为输入内容。
+create-invalid-count: '<red>数量不合法：{input}，请输入 1~100 的整数。</red>'
+
+# 经济类型非法；{input} 为输入内容。
+create-invalid-type: '<red>未知经济类型：{input}，可选 playerpoints 或 xconomy。</red>'
+
+# 自定义兑换码格式不正确。
+create-invalid-code: '<red>自定义兑换码只能包含字母、数字、下划线或短横线，长度 4~32 位。</red>'
+
+# 有效期格式不正确；{input} 为输入内容。
+create-invalid-expire: '<red>有效期格式不正确：{input}，可选 30m / 12h / 7d / 1w / 0（永久）。</red>'
+
+# 使用人数格式不正确；{input} 为输入内容。
+create-invalid-uses: '<red>使用人数不合法：{input}，请输入 0~100000 的整数（0 表示不限人数）。</red>'
+
+# 自定义兑换码已存在；{code} 为兑换码。
+code-exists: '<red>兑换码 {code} 已存在，请更换。</red>'
+
+# 经济插件不可用；{economy} 为经济类型。
+create-economy-missing: '<red>经济插件 {economy} 未安装或未启用，无法创建兑换码。</red>'
+
+# 创建成功标题；{count} 为生成数量，{amount} 为金额，{economy} 为经济类型，{expire} 为有效期，{uses} 为使用人数。
+create-success: '<green>已生成 {count} 个兑换码，每个 {amount} {economy}，有效期：{expire}，可使用：{uses}：</green>'
+
+# 单个兑换码展示行；{code} 为兑换码，{amount} 为金额，{economy} 为经济类型，{expire} 为有效期，{uses} 为使用人数。
+create-code-line: '<hover:show_text:"<gray>点击复制</gray>"><click:copy_to_clipboard:{code}><yellow>{code}</yellow></click></hover> <dark_gray>→</dark_gray> <aqua>{economy}</aqua> <white>{amount}</white> <dark_gray>|</dark_gray> <gray>有效期至：{expire} | 可使用：{uses}</gray>'
+
+# info 指令用法。
+info-usage: '<yellow>用法：/clouddhm info \<兑换码></yellow>'
+
+# delete 指令用法。
+delete-usage: '<yellow>用法：/clouddhm delete \<兑换码></yellow>'
+
+# 删除成功；{code} 为兑换码。
+delete-success: '<green>已删除兑换码 <yellow>{code}</yellow>。</green>'
+
+# 兑换码不存在；{code} 为兑换码。
+code-not-found: '<red>兑换码 {code} 不存在。</red>'
+
+# 列表标题；{total} 为总数，{filter} 为筛选类型。
+list-header: '<gradient:#66ccff:#9966ff>兑换码列表</gradient> <dark_gray>({filter}，共 {total} 个)</dark_gray>'
+
+# 列表条目（未用完）；{code} {amount} {economy} {created_by} {expire} {uses}
+list-entry-unused: '<gray>-</gray> <yellow>{code}</yellow> <dark_gray>|</dark_gray> <aqua>{economy}</aqua> <white>{amount}</white> <dark_gray>|</dark_gray> <gray>有效期至：{expire} | 已用：{uses} | 创建者：{created_by}</gray>'
+
+# 列表条目（已用完）；{code} {amount} {economy} {used_by} {expire} {uses}
+list-entry-used: '<gray>-</gray> <dark_gray><strikethrough>{code}</strikethrough></dark_gray> <dark_gray>|</dark_gray> <aqua>{economy}</aqua> <white>{amount}</white> <dark_gray>|</dark_gray> <gray>已用：{uses} | 最近：{used_by} | 有效期至：{expire}</gray>'
+
+# 列表条目（已过期）；{code} {amount} {economy} {created_by} {expire} {uses}
+list-entry-expired: '<gray>-</gray> <dark_gray><strikethrough>{code}</strikethrough></dark_gray> <dark_gray>|</dark_gray> <aqua>{economy}</aqua> <white>{amount}</white> <dark_gray>|</dark_gray> <red>已过期</red> <dark_gray>|</dark_gray> <gray>有效期至：{expire} | 已用：{uses} | 创建者：{created_by}</gray>'
+
+# 列表为空。
+list-empty: '<gray>当前没有符合条件的兑换码。</gray>'
+
+# 列表分页提示；{shown} 已显示数量，{total} 总数。
+list-truncated: '<gray>仅显示前 {shown} 个，共 {total} 个。</gray>'
+
+# info 展示；{code} {economy} {amount} {created_by} {created_at} {status} {used_by} {used_at}
+info-header: '<gradient:#66ccff:#9966ff>兑换码详情</gradient>'
+info-line: '<gray>{key}：</gray><white>{value}</white>'
+
+# 玩家输入触发词后的提示；{length} 为兑换码位数。
+redeem-prompt: '<prefix><yellow>请在下一条聊天消息中输入兑换码（随机码为 {length} 位数字），输入内容不会显示在公屏。</yellow>'
+
+# 全服提示玩家正在兑换；{player} 为玩家名。
+redeem-prompt-broadcast: '<prefix><gray>玩家 <white>{player}</white> 正在输入兑换码……</gray>'
+
+# 玩家输入取消词时提示。
+redeem-cancelled: '<gray>已退出兑换流程。</gray>'
+
+# 输入格式不正确；{length} 为兑换码位数。
+redeem-invalid-format: '<red>格式不正确，请输入 4~32 位字母、数字、下划线或短横线。</red>'
+
+# 兑换码无效或已使用。
+redeem-invalid-code: '<red>兑换码无效或已被使用。</red>'
+
+# 兑换码已过期。
+redeem-expired: '<red>该兑换码已过期。</red>'
+
+# 当前玩家 UUID 或玩家名已经领取过该兑换码。
+redeem-already-self: '<red>你或同名玩家已经领取过该兑换码，无法重复领取。</red>'
+
+# 当前 IP 已经领取过该兑换码（兑换码级 IP 防护）。
+redeem-ip-used: '<red>该 IP 已经领取过这个兑换码，无法重复领取。</red>'
+
+# 兑换码使用人数已满。
+redeem-exhausted: '<red>该兑换码已被领完，无法继续领取。</red>'
+
+# 兑换码已被使用；{player} 为使用者，{time} 为使用时间。
+redeem-already-used: '<red>该兑换码已被 <white>{player}</white> 于 {time} 使用。</red>'
+
+# 冷却中；{seconds} 为剩余秒数。
+redeem-cooldown: '<yellow>操作太快，请 {seconds} 秒后再试。</yellow>'
+
+# 已被锁定；{seconds} 为剩余秒数。
+redeem-locked: '<red>错误次数过多，请 {seconds} 秒后再试。</red>'
+
+# 无兑换权限。
+redeem-no-permission: '<red>你没有使用兑换码的权限。</red>'
+
+# 兑换成功；{amount} {economy}
+redeem-success: '<prefix><green>兑换成功！获得 {amount} {economy}。</green>'
+
+# 全服兑换广播；{player} {amount} {economy}
+redeem-broadcast: '<prefix><gray>恭喜玩家 <yellow>{player}</yellow> 兑换成功，获得 <gold>{amount}</gold> <aqua>{economy}</aqua>！</gray>'
+
+# 经济插件不可用；{economy} 为经济类型。
+redeem-economy-unavailable: '<red>经济插件 {economy} 暂不可用，请联系管理员。</red>'
+
+# 兑换失败（经济发放异常）；{reason}
+redeem-failed: '<red>奖励发放失败：{reason}，请联系管理员。</red>'
+
+# 玩家未安装经济插件时的通用提示。
+economy-unavailable: '<red>当前服务器未启用可用的经济插件，请联系管理员。</red>'
+
+# 领取日志标题；{filter} {page} {pages} {total}
+logs-header: '<gradient:#66ccff:#9966ff>领取日志</gradient> <dark_gray>({filter}，第 {page}/{pages} 页，共 {total} 条)</dark_gray>'
+
+# 单条领取日志；{id} {time} {player} {code} {amount} {economy} {ip}
+logs-entry: '<dark_gray>#{id}</dark_gray> <gray>{time}</gray> <dark_gray>|</dark_gray> <yellow>{player}</yellow> <dark_gray>|</dark_gray> <white>{code}</white> <dark_gray>|</dark_gray> <gold>{amount} {economy}</gold> <dark_gray>|</dark_gray> <gray>{ip}</gray>'
+
+# 没有查询到记录。
+logs-empty: '<gray>没有查询到领取记录。</gray>'
+
+# 数据库不可用。
+logs-database-unavailable: '<red>领取日志数据库不可用，请检查控制台。</red>'

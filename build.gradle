@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'cn.cloudxmc'
+version = '1.5.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'dev.folia:folia-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'net.kyori:adventure-text-minimessage:5.2.0'
+    compileOnly 'net.kyori:adventure-text-serializer-plain:5.2.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+jar {
+    archiveFileName = "CloudDHM-${project.version}.jar"
+}
