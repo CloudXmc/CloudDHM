@@ -1,0 +1,16 @@
+
+
+# CloudXmc：本机构建缓存与敏感运行数据
+/.gradle/
+/.idea/
+/build/
+/target/
+/node_modules/
+/Library/
+/Temp/
+/Logs/
+.env
+.env.*
+*.log
+*.pem
+*.key
